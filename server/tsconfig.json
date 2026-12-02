@@ -11,6 +11,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "allowJs": true,
+    // Sallii importit .ts-päätteellä (tsx ajaa koodin, tsc vain tarkistaa)
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
 
     // Prisma 7 edellyttää nämä lisäasetukset
     "declaration": true,

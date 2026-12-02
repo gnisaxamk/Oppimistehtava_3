@@ -15,9 +15,9 @@ apiHenkilotRouter.get('/', async (_req: express.Request, res: express.Response) 
     });
 
     // findMany palauttaa tyhjän taulukon, ei null
-    if (henkilot.length === 0) throw new Virhe(404, 'Henkilötietoja ei löytynyt');
+    if(henkilot.length===0) throw new Virhe(404, 'Henkilötietoja ei löytynyt');
 
-    res.json(henkilot);
+    res.json( henkilot );
 });
 
 export default apiHenkilotRouter;
