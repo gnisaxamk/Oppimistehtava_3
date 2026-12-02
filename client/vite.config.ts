@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3000
+    port: 3000,
+    strictPort: true // jos 3000 on varattu, virhe eikä hiljaista vaihtoa 3001:een (CORS)
   }
 })
