@@ -1,4 +1,5 @@
-// Lisää testikäyttäjän tietokantaan.
+// Lisää testikäyttäjän tietokantaan
+
 // Aja komennolla: tsx luoTestiKayttaja.ts
 import { createHash } from 'crypto';
 import { prisma } from './lib/prisma.ts';
