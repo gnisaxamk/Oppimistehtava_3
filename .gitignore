@@ -6,7 +6,7 @@ dist/
 # Ympäristömuuttujat (salaisuudet)
 .env
 
-# SQLite-kanta: rakennetaan migraatioista + seedistä (ks. README)
+
 server/dev.db
 
 # macOS

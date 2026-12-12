@@ -21,25 +21,20 @@ const checkToken = (req: express.Request, res: express.Response, next: express.N
     }
 };
 
-// Sallitaan CORS asiakassovellukselle (Vite-kehityspalvelin portissa 3000)
+// Sallitaan cors asiakassovellukselle
 app.use(cors({ origin: 'http://localhost:3000' }))
-
-// Simuloidaan verkkoviivettä kehitystä varten
-app.use((_req: express.Request, _res: express.Response, next: express.NextFunction) => {
-    setTimeout(() => next(), 500);
-});
 
 app.use(express.static(path.resolve(import.meta.dirname, 'public')));
 
-// Kirjautumisreitti — ei vaadi tokenia
+// Kirjautumisreitti: ei vaadi tokenia
 app.use('/api/auth', apiAuthRouter);
 
-// Henkilölista — julkinen, ei vaadi tokenia
+// Henkilölista: julkinen, ei vaadi tokenia
   app.use('/api/henkilot', apiHenkilotRouter);
 
 app.use(virhekasittelija);
 
-// 404-käsittelijä — tuntematon reitti
+// 404-käsittelijä: tuntematon reitti
 app.use((_req: express.Request, res: express.Response): void => {
     if (!res.headersSent) {
         res.status(404).json({ viesti: 'Virheellinen reitti' });
